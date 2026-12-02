@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>String Input App</title>
+    <title>String Input to SMS</title>
     <style>
         body {
             font-family: Segoe UI, Arial, sans-serif;
@@ -30,48 +30,60 @@
             border-radius: 4px;
         }
         button {
-            padding: 8px 16px;
-            background-color: #0078d4;
+            padding: 10px 16px;
+            background-color: #28a745;
             color: white;
             border: none;
             border-radius: 4px;
             cursor: pointer;
+            font-size: 14px;
         }
         button:hover {
-            background-color: #005a9e;
+            background-color: #218838;
         }
         #output {
             margin-top: 15px;
-            font-weight: bold;
-            color: #333;
+            font-size: 14px;
+            color: #555;
         }
     </style>
 </head>
 <body>
 
     <div class="applet-box">
-        <h3>String Input</h3>
-        <input type="text" id="userInput" placeholder="Type something here...">
+        <h3>Send String via SMS</h3>
+        <input type="text" id="userInput" placeholder="Type your message...">
         <br>
-        <button id="submitBtn">Submit</button>
-        <p id="output">You entered: </p>
+        <button id="sendSmsBtn">Open in Text Messages</button>
+        <p id="output"></p>
     </div>
 
     <script>
         const inputField = document.getElementById("userInput");
-        const submitBtn = document.getElementById("submitBtn");
+        const sendSmsBtn = document.getElementById("sendSmsBtn");
         const output = document.getElementById("output");
 
-        function displayString() {
+        // Replace with your phone number (e.g., 15551234567)
+        const phoneNumber = "6175494982";
+
+        function sendToSms() {
             const text = inputField.value.trim();
-            output.textContent = text ? "You entered: " + text : "Please enter some text.";
+            if (!text) {
+                output.textContent = "Please enter some text first.";
+                return;
+            }
+
+            output.textContent = "Opening messaging app...";
+            
+            // Encode the string safely for a URL and trigger the SMS app
+            const encodedText = encodeURIComponent(text);
+            window.location.href = `sms:${phoneNumber}?&body=${encodedText}`;
         }
 
-        // Trigger on button click or pressing Enter
-        submitBtn.addEventListener("click", displayString);
+        sendSmsBtn.addEventListener("click", sendToSms);
         inputField.addEventListener("keypress", function(event) {
             if (event.key === "Enter") {
-                displayString();
+                sendToSms();
             }
         });
     </script>
